@@ -10,6 +10,7 @@ from api_client import ApiError
 from config import DEFAULT_TOP_K, MAX_TOP_K, SUPPORTED_TYPES
 
 PANEL_HEIGHT = 520  # pixels
+AVATARS = {"user": ":material/person:", "assistant": ":material/description:"}
 
 
 # ── Header ─────────────────────────────────────────────────────────────────────
@@ -113,14 +114,14 @@ def show_ask_tab() -> None:
         if not messages and not question:
             st.caption("No questions yet. Add a file in the Documents tab, then ask about it.")
         for message in messages:
-            with st.chat_message(message["role"]):
+            with st.chat_message(message["role"], avatar=AVATARS[message["role"]]):
                 st.markdown(message["content"])
 
         if question:
             messages.append({"role": "user", "content": question})
-            with st.chat_message("user"):
+            with st.chat_message("user", avatar=AVATARS["user"]):
                 st.markdown(question)
-            with st.chat_message("assistant"):
+            with st.chat_message("assistant", avatar=AVATARS["assistant"]):
                 messages.append(get_answer(question, top_k, streaming, evidence_area))
 
 
