@@ -1,0 +1,17 @@
+/* Colours come from .streamlit/config.toml; this file adds only what the theme cannot do. */
+
+.block-container { max-width: 1200px; padding-top: 3.5rem; }
+
+.app-title { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.app-status { color: #4C5F56; font-size: 0.9rem; margin-top: 0.25rem; }
+.app-status .dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.4rem; }
+.dot.healthy { background: #0B6B4F; }
+.dot.degraded { background: #C98A00; }
+.dot.unhealthy { background: #B3261E; }
+
+/* One retrieved chunk in the Evidence panel */
+.evidence { background: #FFFFFF; border: 1px solid #D5DED9; border-radius: 6px; padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
+.evidence-label { background: #FFE66D; color: #14231D; font-weight: 700; padding: 0.1rem 0.4rem; }
+.evidence-file { font-weight: 600; margin-left: 0.4rem; overflow-wrap: anywhere; }
+.evidence-meta { color: #4C5F56; font-size: 0.8rem; margin: 0.4rem 0; }
+.evidence-text { font-size: 0.88rem; line-height: 1.5; max-height: 11rem; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }

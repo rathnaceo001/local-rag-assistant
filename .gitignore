@@ -1,0 +1,17 @@
+# Local settings
+.env
+
+# Private notes and editor files
+CLAUDE.md
+.claude/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Windows
+desktop.ini
+Thumbs.db
