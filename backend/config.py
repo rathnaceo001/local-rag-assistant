@@ -34,6 +34,7 @@ TOP_K = int(os.getenv("TOP_K", "5"))
 
 # ── LLM ───────────────────────────────────────────────────────────────────────
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.1"))
+LLM_MAX_OUTPUT_TOKENS = 512  # stops the model from writing without end
 
 # ── Upload ─────────────────────────────────────────────────────────────────────
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "50"))

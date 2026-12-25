@@ -4,7 +4,7 @@ from typing import Generator
 import requests
 from langchain_ollama import ChatOllama
 
-from config import OLLAMA_BASE_URL, OLLAMA_MODEL, LLM_TEMPERATURE
+from config import OLLAMA_BASE_URL, OLLAMA_MODEL, LLM_MAX_OUTPUT_TOKENS, LLM_TEMPERATURE
 
 
 def is_ollama_reachable() -> bool:
@@ -22,6 +22,7 @@ def get_chat_model() -> ChatOllama:
         base_url=OLLAMA_BASE_URL,
         model=OLLAMA_MODEL,
         temperature=LLM_TEMPERATURE,
+        num_predict=LLM_MAX_OUTPUT_TOKENS,
     )
 
 
@@ -35,6 +36,10 @@ def stream_tokens(prompt: str) -> Generator[str, None, None]:
         "model": OLLAMA_MODEL,
         "prompt": prompt,
         "stream": True,
+        "options": {
+            "temperature": LLM_TEMPERATURE,
+            "num_predict": LLM_MAX_OUTPUT_TOKENS,
+        },
     }
 
     with requests.post(url, json=payload, stream=True, timeout=120) as resp:
