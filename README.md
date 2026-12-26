@@ -84,17 +84,6 @@ Change these in `.env`, then run `docker compose up -d`.
 
 After changing the chunk settings or the embedding model, delete your documents and add them again.
 
-## API
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/health` | Status of Ollama and the index |
-| POST | `/api/documents/upload` | Add a document |
-| GET | `/api/documents` | List documents |
-| DELETE | `/api/documents/{doc_id}` | Delete a document |
-| POST | `/api/query` | Get the complete answer in one response |
-| POST | `/api/query/stream` | Get the sources and answer as a stream of events |
-
 ## Known limitations
 
 - **Answer quality has not been measured yet.** The model can make mistakes or leave out its sources.
